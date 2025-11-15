@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Tanaman - <%= title %></title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 'sans': ['Montserrat', 'sans-serif'] },
+          colors: { 'brand-green': '#4A7C59', 'brand-light': '#F0F4F1' }
+        }
+      }
+    }
+  </script>
+  
+  <style> 
+    body { font-family: 'Montserrat', sans-serif; } 
+    /* Style untuk 'typing' */
+    .typing-indicator span {
+      height: 8px;
+      width: 8px;
+      background-color: #9ca3af;
+      display: inline-block;
+      border-radius: 50%;
+      margin: 0 1px;
+      animation: bounce 1.4s infinite both;
+    }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1.0); }
+    }
+  </style>
+</head>
+<body class="bg-brand-light">
+
+  <%- include('partials/navbar') %>
+
+  <main class="container mx-auto px-6 py-12 md:py-20 flex justify-center">
+    
+    <div class="w-full max-w-2xl bg-white rounded-lg shadow-xl overflow-hidden" style="height: 70vh;">
+      
+      <div class="bg-brand-green text-white p-4 flex items-center shadow-md">
+        <span class="material-icons mr-3">support_agent</span>
+        <h1 class="text-xl font-bold">Tanya "TaniBot"</h1>
+      </div>
+
+      <div id="chat-body" class="p-6 h-[calc(70vh-140px)] overflow-y-auto space-y-4">
+        
+        <div class="flex justify-start">
+          <div id="welcome-message" class="bg-gray-200 text-gray-800 p-3 rounded-lg max-w-xs">
+            Halo kak! Saya TaniBot, asisten AI dari toko "Katalog Tanaman". Saya siap membantu kakak menemukan informasi tentang tanaman. Ada yang bisa dibantu?
+          </div>
+        </div>
+
+      </div>
+
+      <form id="chat-form" class="p-4 bg-gray-100 border-t border-gray-200 flex items-center">
+        <input 
+          type="text" 
+          id="chat-input"
+          class="flex-1 border border-gray-300 rounded-full py-2 px-5 focus:outline-none focus:ring-2 focus:ring-brand-green"
+          placeholder="Ketik pesan Anda..."
+          autocomplete="off"
+        >
+        <button type="submit" id="chat-submit-button" class="bg-brand-green text-white rounded-full p-3 ml-3 shadow hover:bg-opacity-90 transition duration-300">
+          <span class="material-icons">send</span>
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/navbar.js"></script>
+
+  <script>
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatBody = document.getElementById('chat-body');
+    const submitButton = document.getElementById('chat-submit-button');
+
+    // Ambil teks pesan selamat datang yang di-hardcode
+    const welcomeMessage = document.getElementById('welcome-message').textContent;
+
+    // Array untuk menyimpan riwayat obrolan
+    // KITA MASUKKAN PESAN PERTAMA BOT KE DALAM RIWAYAT
+    let chatHistory = [
+      { role: 'assistant', content: welcomeMessage }
+    ]; 
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userMessage = chatInput.value.trim();
+      if (userMessage === '') return;
+
+      chatInput.value = '';
+      chatInput.disabled = true;
+      submitButton.disabled = true;
+      appendMessage('user', userMessage);
+
+      // 2. Tambahkan pesan user ke riwayat
+      chatHistory.push({ role: 'user', content: userMessage }); 
+
+      showTypingIndicator();
+
+      try {
+        // 4. Kirim pesan DAN RIWAYAT ke backend
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: userMessage,
+            history: chatHistory // Kirim riwayat obrolan
+          })
+        });
+
+        hideTypingIndicator();
+        if (!response.ok) throw new Error('Server error');
+
+        const data = await response.json();
+        const botReply = data.reply;
+
+        appendMessage('bot', botReply);
+
+        // 7. Tambahkan balasan bot ke riwayat
+        chatHistory.push({ role: 'assistant', content: botReply }); 
+
+      } catch (error) {
+        console.error('Error:', error);
+        hideTypingIndicator(); 
+        appendMessage('bot', 'Maaf, terjadi kesalahan. Coba lagi nanti.');
+      } finally {
+        chatInput.disabled = false;
+        submitButton.disabled = false;
+        chatInput.focus();
+      }
+    });
+
+    // ... (Fungsi appendMessage, showTypingIndicator, hideTypingIndicator tetap sama) ...
+    
+    function appendMessage(sender, text) {
+      const messageWrapper = document.createElement('div');
+      messageWrapper.classList.add('flex');
+      const messageBubble = document.createElement('div');
+      messageBubble.classList.add('p-3', 'rounded-lg', 'max-w-xs');
+      messageBubble.textContent = text;
+      if (sender === 'user') {
+        messageWrapper.classList.add('justify-end');
+        messageBubble.classList.add('bg-brand-green', 'text-white');
+      } else {
+        messageWrapper.classList.add('justify-start');
+        messageBubble.classList.add('bg-gray-200', 'text-gray-800');
+      }
+      messageWrapper.appendChild(messageBubble);
+      chatBody.appendChild(messageWrapper);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    function showTypingIndicator() {
+      const typingEl = document.createElement('div');
+      typingEl.id = 'typing-indicator';
+      typingEl.classList.add('flex', 'justify-start');
+      typingEl.innerHTML = `<div class="bg-gray-200 text-gray-800 p-3 rounded-lg max-w-xs"><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
+      chatBody.appendChild(typingEl);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    function hideTypingIndicator() {
+      const typingEl = document.getElementById('typing-indicator');
+      if (typingEl) chatBody.removeChild(typingEl);
+    }
+  </script>
+</body>
+</html>

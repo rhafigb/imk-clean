@@ -1,0 +1,51 @@
+<aside 
+  id="admin-sidebar" 
+  class="fixed inset-y-0 left-0 z-30 w-64 bg-brand-green text-gray-200
+         flex flex-col flex-shrink-0
+         transition-transform duration-300 ease-in-out transform -translate-x-full
+         md:static md:translate-x-0"
+>
+  
+  <div class="h-16 flex items-center justify-between px-4 shadow-md border-b border-white/10" style="background-color: #4A7C59;">
+    <a href="/admin/dashboard" class="flex items-center text-xl font-bold text-white">
+      <span class="material-icons mr-2 text-3xl text-white">spa</span>
+      Admin Panel
+    </a>
+    <button id="admin-sidebar-close" class="md:hidden text-gray-200 hover:text-white">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+
+  <nav class="flex-1 mt-6 px-4 space-y-3">
+    
+    <a href="/admin/dashboard" 
+       class="flex items-center px-3 py-3 rounded-lg transition duration-200
+              <%= (typeof title !== 'undefined' && title === 'Admin Dashboard') 
+                  ? 'bg-green-700 text-white font-bold' 
+                  : 'hover:bg-white/10' %>"
+    >
+      <span class="material-icons mr-3">dashboard</span>
+      Dashboard
+    </a>
+    
+    <a href="/admin/products" 
+       class="flex items-center px-3 py-3 rounded-lg transition duration-200
+              <%= (typeof title !== 'undefined' && title.includes('Produk')) 
+                  ? 'bg-green-700 text-white font-bold' 
+                  : 'hover:bg-white/10' %>"
+    >
+      <span class="material-icons mr-3">inventory</span>
+      Manajemen Produk
+    </a>
+    
+  </nav>
+
+  <div class="p-4 border-t border-white/10">
+    <a href="/admin/logout" 
+       class="flex items-center justify-center w-full px-3 py-3 rounded-lg text-red-300 hover:bg-red-600 hover:text-white transition duration-200"
+    >
+      <span class="material-icons mr-2">logout</span>
+      Logout
+    </a>
+  </div>
+</aside>

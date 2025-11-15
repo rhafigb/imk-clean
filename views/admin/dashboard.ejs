@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - <%= title %></title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 'sans': ['Montserrat', 'sans-serif'] },
+          colors: { 
+            'brand-green': '#4A7C59',
+            'brand-light': '#F0F4F1'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style> body { font-family: 'Montserrat', sans-serif; } </style>
+</head>
+<body class="bg-brand-light">
+
+  <div class="relative min-h-screen md:flex">
+
+    <%- include('partials/admin-sidebar') %>
+
+    <div id="admin-sidebar-overlay" 
+         class="fixed inset-0 bg-black bg-opacity-50 z-20
+                opacity-0 pointer-events-none transition-opacity duration-300
+                md:hidden">
+    </div>
+
+    <div class="flex-1 flex flex-col">
+      
+      <%- include('partials/admin-header') %>
+
+      <main class="flex-1 overflow-x-hidden overflow-y-auto p-6 md:p-10">
+        <h1 class="text-3xl font-bold text-brand-green mb-8">Dashboard</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          
+          <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500 uppercase">Total Produk</p>
+              <p class="text-4xl font-bold text-gray-900"><%= stats.totalProducts %></p>
+            </div>
+            <div class="bg-green-100 text-brand-green p-4 rounded-full">
+              <span class="material-icons text-3xl">inventory_2</span>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500 uppercase">Total Stok (Gabungan)</p>
+              <p class="text-4xl font-bold text-gray-900"><%= stats.totalStock %></p>
+            </div>
+            <div class="bg-green-100 text-green-600 p-4 rounded-full">
+              <span class="material-icons text-3xl">all_inbox</span>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-lg shadow-lg flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500 uppercase">Produk Stok Rendah</p>
+              <p class="text-4xl font-bold text-red-600"><%= stats.lowStockCount %></p>
+            </div>
+            <div class="bg-red-100 text-red-600 p-4 rounded-full">
+              <span class="material-icons text-3xl">warning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+          <h2 class="text-xl font-bold text-gray-800 mb-4">Peringatan Stok Rendah (di bawah 10)</h2>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-max">
+              <thead>
+                <tr class="bg-gray-100 text-left text-sm font-semibold text-gray-600">
+                  <th class="p-3">Nama Produk</th>
+                  <th class="p-3 text-center">Sisa Stok</th>
+                  <th class="p-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (lowStockProducts.length > 0) { %>
+                  <% lowStockProducts.forEach(product => { %>
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                      <td class="p-3"><%= product.name %></td>
+                      <td class="p-3 text-center">
+                        <span class="font-bold text-red-600 bg-red-100 px-3 py-1 rounded-full text-sm">
+                          <%= product.stock %>
+                        </span>
+                      </td>
+                      <td class="p-3 text-right">
+                        <a href="/admin/products/edit/<%= product.id %>" class="text-brand-green hover:underline font-medium">
+                          Update
+                        </a>
+                      </td>
+                    </tr>
+                  <% }) %>
+                <% } else { %>
+                  <tr>
+                    <td colspan="3" class="text-center py-10">
+                        <span class="material-icons text-6xl text-green-500">check_circle_outline</span>
+                        <p class="text-gray-600 mt-4 text-lg">Semua stok aman!</p>
+                    </td>
+                  </tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  
+  <script src="/js/admin.js"></script>
+</body>
+</html>

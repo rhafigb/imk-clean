@@ -1,0 +1,19 @@
+/* public/css/style.css */
+
+/* File ini disediakan untuk custom CSS tambahan.
+  Saat ini, semua styling ditangani oleh Tailwind CSS via CDN
+  yang dikonfigurasi di dalam tag <head> di setiap file EJS.
+*/
+
+/* Ruleset 'body {}' yang kosong telah dihapus untuk 
+  memperbaiki peringatan "Do not use empty rulesets".
+
+  Anda bisa menambahkan custom CSS di sini jika diperlukan.
+  Contoh:
+  .custom-button {
+     background-color: #3B82F6;
+     color: white;
+     padding: 0.5rem;
+     border-radius: 0.25rem;
+  }
+*/

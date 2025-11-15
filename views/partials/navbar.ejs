@@ -1,0 +1,46 @@
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    
+    <a href="/" class="flex items-center text-2xl font-bold text-brand-green">
+      <span class="material-icons mr-2 text-3xl">spa</span>
+      Mawar Indah
+    </a>
+
+    <div class="hidden md:flex items-center space-x-6">
+      <a href="/" class="text-gray-600 hover:text-brand-green transition duration-300">Home</a>
+      <a href="/katalog" class="text-gray-600 hover:text-brand-green transition duration-300">Katalog</a>
+      <a href="/about" class="text-gray-600 hover:text-brand-green transition duration-300">Tentang</a>
+      <a href="/chatbot" class="text-gray-600 hover:text-brand-green transition duration-300">Chatbot</a>
+      
+      <% if (adminLoggedIn) { %>
+        <a href="/admin/dashboard" class="bg-brand-green text-white px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition duration-300">
+          Admin Panel
+        </a>
+      <% } else { %>
+         <a href="/admin/login" class="text-gray-600 hover:text-brand-green transition duration-300 flex items-center">
+          <span class="material-icons mr-1 text-xl">login</span>
+          Login
+        </a>
+      <% } %>
+    </div>
+
+    <button id="mobile-menu-button" class="md:hidden text-brand-green focus:outline-none">
+      <span class="material-icons text-3xl">menu</span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+    <a href="/" class="block py-2 text-gray-600 hover:text-brand-green">Home</a>
+    <a href="/katalog" class="block py-2 text-gray-600 hover:text-brand-green">Katalog</a>
+    <a href="/about" class="block py-2 text-gray-600 hover:text-brand-green">Tentang</a>
+    <a href="/chatbot" class="block py-2 text-gray-600 hover:text-brand-green">Chatbot</a>
+    
+    <% if (adminLoggedIn) { %>
+      <a href="/admin/dashboard" class="block py-2 text-white bg-brand-green rounded-lg text-center font-semibold">
+        Admin Panel
+      </a>
+    <% } else { %>
+      <a href="/admin/login" class="block py-2 text-gray-600 hover:text-brand-green">Login Admin</a>
+    <% } %>
+  </div>
+</nav>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Tanaman - <%= title %></title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            'brand-green': '#4A7C59',
+            'brand-light': '#F0F4F1',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body class="bg-brand-light text-gray-800">
+
+  <%- include('partials/navbar') %>
+
+  <header class="relative bg-brand-green text-white h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1497990571654-77aa8ec36038?auto=format&fit=crop&q=80&w=1964" alt="Taman hijau" class="absolute inset-0 w-full h-full object-cover opacity-30">
+    
+    <div class="relative z-10 text-center p-6">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">Temukan Kesegaran Baru</h1>
+      <p class="text-lg md:text-2xl mb-8 max-w-2xl mx-auto drop-shadow-md">
+        Jelajahi koleksi tanaman hias terbaik untuk mencerahkan rumah dan hati Anda.
+      </p>
+      <a href="/katalog" class="bg-white text-brand-green font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:bg-gray-200 transition duration-300 transform hover:scale-105">
+        Lihat Katalog
+      </a>
+    </div>
+  </header>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center text-brand-green mb-12">Kenapa Memilih Kami?</h2>
+      <div class="grid md:grid-cols-3 gap-10 text-center">
+        
+        <div class="p-6">
+          <span class="material-icons text-6xl text-brand-green mb-4">
+            spa
+          </span>
+          <h3 class="text-2xl font-bold mb-2">Kualitas Terbaik</h3>
+          <p class="text-gray-600">
+            Semua tanaman kami dirawat oleh ahlinya untuk memastikan Anda mendapatkan yang terbaik.
+          </p>
+        </div>
+        
+        <div class="p-6">
+          <span class="material-icons text-6xl text-brand-green mb-4">
+            local_shipping
+          </span>
+          <h3 class="text-2xl font-bold mb-2">Pengiriman Aman</h3>
+          <p class="text-gray-600">
+            Kami mengemas setiap tanaman dengan hati-hati agar tiba di rumah Anda dengan selamat.
+          </p>
+        </div>
+        
+        <div class="p-6">
+          <span class="material-icons text-6xl text-brand-green mb-4">
+            support_agent
+          </span>
+          <h3 class="text-2xl font-bold mb-2">Layanan Konsultasi</h3>
+          <p class="text-gray-600">
+            Bingung memilih? Tim kami siap membantu Anda menemukan tanaman yang sempurna.
+          </p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/navbar.js"></script>
+</body>
+</html>
